@@ -1,0 +1,56 @@
+{
+  "info": {
+    "name": "GitHub PR Notifier",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {"method": "GET", "url": "{{api_url}}/health"}
+    },
+    {
+      "name": "Login redirect (browser only)",
+      "request": {"method": "GET", "url": "{{api_url}}/auth/login"}
+    },
+    {
+      "name": "Me",
+      "request": {"method": "GET", "url": "{{api_url}}/api/me", "header": [{"key": "Cookie", "value": "session={{session}}"}]}
+    },
+    {
+      "name": "Repos",
+      "request": {"method": "GET", "url": "{{api_url}}/api/repos", "header": [{"key": "Cookie", "value": "session={{session}}"}]}
+    },
+    {
+      "name": "Subscriptions",
+      "request": {"method": "GET", "url": "{{api_url}}/api/subscriptions", "header": [{"key": "Cookie", "value": "session={{session}}"}]}
+    },
+    {
+      "name": "Subscribe",
+      "request": {
+        "method": "POST",
+        "url": "{{api_url}}/api/subscribe",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Cookie", "value": "session={{session}}"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"repoFullName\": \"owner/repo\"\n}"}
+      }
+    },
+    {
+      "name": "Unsubscribe",
+      "request": {
+        "method": "POST",
+        "url": "{{api_url}}/api/unsubscribe",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Cookie", "value": "session={{session}}"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"repoFullName\": \"owner/repo\"\n}"}
+      }
+    }
+  ],
+  "variable": [
+    {"key": "api_url", "value": "http://localhost:8000"},
+    {"key": "session", "value": ""}
+  ]
+}

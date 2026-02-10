@@ -1,0 +1,15 @@
+node_modules
+frontend/node_modules
+backend/node_modules
+backend/dist
+frontend/dist
+backend/data
+.env
+backend/.env
+frontend/.env
+backend/.venv
+backend/data
+backend/.env
+backend/.venv
+backend/data.db
+backend/.env
